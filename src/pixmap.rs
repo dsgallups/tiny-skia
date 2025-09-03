@@ -491,13 +491,13 @@ impl<'a> PixmapMut<'a> {
 
     /// Returns pixmap's width.
     #[inline]
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.size.width()
     }
 
     /// Returns pixmap's height.
     #[inline]
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.size.height()
     }
 

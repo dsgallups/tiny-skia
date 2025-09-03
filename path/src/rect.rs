@@ -27,15 +27,29 @@ pub struct IntRect {
 
 impl IntRect {
     /// Creates a new `IntRect`.
-    pub fn from_xywh(x: i32, y: i32, width: u32, height: u32) -> Option<Self> {
-        x.checked_add(i32::try_from(width).ok()?)?;
-        y.checked_add(i32::try_from(height).ok()?)?;
+    pub const fn from_xywh(x: i32, y: i32, width: u32, height: u32) -> Option<Self> {
+        if width > i32::MAX as u32 || height > i32::MAX as u32 {
+            return None;
+        }
+        let Some(x) = x.checked_add(width as i32) else {
+            return None;
+        };
+
+        let Some(y) = y.checked_add(height as i32) else {
+            return None;
+        };
+        let Some(width) = LengthU32::new(width) else {
+            return None;
+        };
+        let Some(height) = LengthU32::new(height) else {
+            return None;
+        };
 
         Some(IntRect {
             x,
             y,
-            width: LengthU32::new(width)?,
-            height: LengthU32::new(height)?,
+            width,
+            height,
         })
     }
 

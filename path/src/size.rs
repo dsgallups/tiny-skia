@@ -23,11 +23,16 @@ pub struct IntSize {
 
 impl IntSize {
     /// Creates a new `IntSize` from width and height.
-    pub fn from_wh(width: u32, height: u32) -> Option<Self> {
-        Some(IntSize {
-            width: LengthU32::new(width)?,
-            height: LengthU32::new(height)?,
-        })
+    pub const fn from_wh(width: u32, height: u32) -> Option<Self> {
+        let Some(width) = LengthU32::new(width) else {
+            return None;
+        };
+
+        let Some(height) = LengthU32::new(height) else {
+            return None;
+        };
+
+        Some(IntSize { width, height })
     }
 
     pub(crate) fn from_wh_safe(width: LengthU32, height: LengthU32) -> Self {
@@ -35,12 +40,12 @@ impl IntSize {
     }
 
     /// Returns width.
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.width.get()
     }
 
     /// Returns height.
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.height.get()
     }
 
